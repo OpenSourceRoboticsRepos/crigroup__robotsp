@@ -37,3 +37,10 @@ Ubuntu 16.04, ROS Kinetic, OpenRAVE from crigroup/openrave-installation, then
 - `docker build --progress=plain -t osrr/crigroup__robotsp:demo .`
   `docker run --rm --name osrr_robotsp osrr/crigroup__robotsp:demo`
   Env: `DEMO_SIZES="25 50"`, `DEMO_GLKH=1`.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/crigroup__robotsp:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/crigroup__robotsp:demo osrr/crigroup__robotsp:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
