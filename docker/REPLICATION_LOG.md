@@ -99,7 +99,8 @@ The paper's conclusion holds: RoboTSP's cycle time is within a few % of GLKH, at
 
 ## How to reproduce
 ```
-cd /data/ecervera/OSRR/ICRA/2018/repos/crigroup__robotsp
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/crigroup__robotsp.git
+cd crigroup__robotsp
 docker build --progress=plain -t osrr/crigroup__robotsp:demo .
 docker run --rm --name osrr_robotsp -e ROS_MASTER_URI=http://localhost:11433 osrr/crigroup__robotsp:demo
 # GLKH baseline too (slow; GLKH on 100 targets takes ~4 min):
