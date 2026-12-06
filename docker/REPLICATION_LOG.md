@@ -10,17 +10,17 @@ ros: ROS 1 Kinetic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/entrypoint.sh, docker/rtsp_setup.py, docker/prepare_ikfast.py, docker/airbus_headless.py, docker/benchmark_vs_paper.py, docker/run_demo.sh
 base_image: ros:kinetic-ros-base-xenial
-gpu_required: no
+gpu_required: "no"
 data: bundled (Airbus panel world from raveutils, data/benchmarks.hdf5 with the authors' results)
 demo: nosetests + headless airbus_challenge_example (RoboTSP on 245 drilling holes, Denso arm) + re-run of run_benchmarks.py subsets compared against the bundled benchmarks.hdf5
 run_command: docker build --progress=plain -t osrr/crigroup__robotsp:demo . && docker run --rm --name osrr_robotsp -e ROS_MASTER_URI=http://localhost:11433 osrr/crigroup__robotsp:demo
 result: success
-result_detail: nosetests 6 OK; 245 targets: 246 trajectories, 0 failed, RoboTSP CPU 6.0 s, cycle time 77.7 s; benchmark n=245 RoboTSP cycle time 79.0 s vs 78.6 s stored (CPU 11.5 s vs 22.2 s); 2-Opt costs match exactly
+result_detail: "nosetests 6 OK; 245 targets: 246 trajectories, 0 failed, RoboTSP CPU 6.0 s, cycle time 77.7 s; benchmark n=245 RoboTSP cycle time 79.0 s vs 78.6 s stored (CPU 11.5 s vs 22.2 s); 2-Opt costs match exactly"
 fixes: OpenRAVE 0.9 (commit 7c5f5e27) + FCL 0.5.0 built from source on Xenial; refreshed the expired ROS apt key; sympy 0.7.1 for IKFast; dependency repos pinned; OPENRAVE_DATA set to raveutils/data (its data is only installed on make install); headless rewrites of the scripts (no viewer/IPython/raw_input)
 image_size: 2.51 GB
 build_minutes: 20
 work_minutes: 60
-date: 2026-12-05
+date: "2026-12-05"
 ---
 
 ## Summary
